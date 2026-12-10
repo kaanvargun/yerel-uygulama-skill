@@ -28,3 +28,12 @@ Referanslar (gerektiğinde oku):
 
 ## 4. Swift/iOS derleme
 - Windows'ta Swift > iOS derleme yolu yok; Mac gerekir (Codemagic). Ayrıntı `references/swiftui-codemagic.md`. Compose Multiplatform iOS derlemesi de Mac'te.
+
+## Skill'i geliştir (her işte geçerli)
+Bu skill'le çalışırken aşağıdakilerden biri olursa işi bitirmeden önce:
+- **Yeni kritik bilgi:** uğraşarak bulunan bir çözüm, tuzak ya da yöntem (birkaç deneme gerektirdiyse, bir dahaki sefere zaman kazandıracaksa).
+- **Çelişki ya da eskime:** skill'deki bir kural gerçekte yanlış çıktı, araç/sürüm değişti, iki skill birbirini tutmuyor, kullanıcı tersini istedi.
+Yap:
+1. Kullanıcıya tek cümleyle bildir: ne bulundu, skill'in neresi değişecek.
+2. Bu SKILL.md'ye (uzunsa `references/` altına) kısa madde olarak yaz: doğru bölüme, tekrar etmeden; çelişkide eski maddeyi düzelt, yanına iki madde bırakma. Başka bir skill'in konusuysa onu güncelle.
+3. Projeye özel ayrıntı (dosya adı, tek seferlik durum) skill'e girmez; genel ders girer.
