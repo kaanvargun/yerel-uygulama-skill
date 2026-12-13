@@ -23,6 +23,10 @@ Referanslar (gerektiğinde oku):
 - Video oynatıcı: dikey ekranda (telefon, iPad) altyazı ekranın dibinde değil videonun hemen altında; büyük ekranda altyazı yazısı video yüksekliğiyle büyür (telefonda değişmez); tablette yan panel (sözlük/ayar) açıkken altyazı panelin solunda kalır.
 - Genel ölçü listesi (iPhone/iPad dp, Split View genişlikleri) ve her ekranda 360/768/1024/1366 görüntü kuralı: `mobil-paketle` §1 "Tablet / iPad" (Capacitor ile ortak).
 
+## 2b. OpenGL ES (GLSurfaceView) tuzakları
+- Emülatörde ilk açılışta GL görüntünün alt kısmı ara sıra siyah kalabilir (~6 açılışta 1; panel boyutu değişimi sanılır, `requestRender` düzeltmez). Kök neden doğrulanmadı. Önlem: dokuyu yükledikten sonra geçici FBO ile son satırdan birkaç piksel `glReadPixels` edip bitmap ile karşılaştır, tutmazsa dilimli `texSubImage2D` ile yeniden yükle; sonrasında 20/20 temiz ama onarım dalı hiç tetiklenmedi. Aralıklı hatayı 10+ tekrarla ölç.
+- MediaPipe tasks-vision: 1.x sürümleri `litertlm-android` çeker; yalnız görüntü işi için 0.10.x yeter (x86_64 + arm64 var, 16 KB hizalı). `abiFilters` ile 32 biti at, `.task` modeli `noCompress`.
+
 ## 3. Test (özet; ayrıntı `cihaz-test`)
 - Telefonda tam tur (her sekme, alt ekranlar, oynatıcı yatay+dikey, her sheet, kaydet→liste→sil→geri al akışı, tarayıcı) + emülatörde iPhone/iPad matrisi; ikisi birlikte "bitti" sayılır. Yöntem, veri kopyalama, emülatör tuzakları, temizlik: `cihaz-test` skill'ini yükle.
 
