@@ -24,7 +24,7 @@ Referanslar (gerektiğinde oku):
 - Genel ölçü listesi (iPhone/iPad dp, Split View genişlikleri) ve her ekranda 360/768/1024/1366 görüntü kuralı: `mobil-paketle` §1 "Tablet / iPad" (Capacitor ile ortak).
 
 ## 2b. OpenGL ES (GLSurfaceView) tuzakları
-- Emülatörde ilk açılışta GL görüntünün alt kısmı ara sıra siyah kalabilir (~6 açılışta 1; panel boyutu değişimi sanılır, `requestRender` düzeltmez). Kök neden doğrulanmadı. Önlem: dokuyu yükledikten sonra geçici FBO ile son satırdan birkaç piksel `glReadPixels` edip bitmap ile karşılaştır, tutmazsa dilimli `texSubImage2D` ile yeniden yükle; sonrasında 20/20 temiz ama onarım dalı hiç tetiklenmedi. Aralıklı hatayı 10+ tekrarla ölç.
+- Emülatörde ilk açılışta GL görüntünün alt kısmı ara sıra (~8 açılışta 1) saf siyah kalır: boyut değişmemiş, yalnız 2 kare çizilmiş, siyah alan temizleme rengi bile değil → büyük doku yüklemesinden hemen sonraki kare yarım sunuluyor ve WHEN_DIRTY modda başka çizim istenmediği için öyle kalıyor (panel boyutu sanılır; `onSizeChanged`'de `requestRender` düzeltmez). Çözüm: doku yüklenen karenin sonunda `postDelayed({ requestRender() }, 250)` ile bir kez daha çiz (12/12 temiz). Ölçüm: ekran görüntüsünde max(RGB)<4 olan satırları say, 10+ tekrarla.
 - MediaPipe tasks-vision: 1.x sürümleri `litertlm-android` çeker; yalnız görüntü işi için 0.10.x yeter (x86_64 + arm64 var, 16 KB hizalı). `abiFilters` ile 32 biti at, `.task` modeli `noCompress`.
 
 ## 3. Test (özet; ayrıntı `cihaz-test`)
